@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare - Medicine Reminder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <h1>MedCare</h1>
+            </div>
+            <div class="user-info">
+                <span>Hello, User!</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <!-- Stats Overview -->
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Today's Meds</h3>
+                            <p class="count" id="todayCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Taken</h3>
+                            <p class="count" id="takenCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>Pending</h3>
+                            <p class="count" id="pendingCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="addReminderBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Reminder
+                        </button>
+                        <button class="action-btn" id="refillBtn">
+                            <i class="fas fa-prescription-bottle"></i>
+                            Refill Alert
+                        </button>
+                        <button class="action-btn" id="historyBtn">
+                            <i class="fas fa-history"></i>
+                            History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Reminders -->
+                <div class="upcoming-reminders">
+                    <h2>Upcoming Reminders</h2>
+                    <div class="reminders-list" id="upcomingReminders">
+                        <!-- Reminders will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <!-- Today's Schedule -->
+                <div class="today-schedule">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-day"></i> Today's Schedule</h2>
+                        <span id="currentDate"></span>
+                    </div>
+                    <div class="schedule-list" id="todaySchedule">
+                        <!-- Today's reminders will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Add Reminder Form (Initially Hidden) -->
+                <div class="add-reminder-form" id="addReminderForm">
+                    <div class="form-header">
+                        <h2><i class="fas fa-plus-circle"></i> Add New Reminder</h2>
+                        <button class="close-btn" id="closeFormBtn">&times;</button>
+                    </div>
+                    <form id="reminderForm">
+                        <div class="form-group">
+                            <label for="medicineName"><i class="fas fa-capsules"></i> Medicine Name</label>
+                            <input type="text" id="medicineName" placeholder="Enter medicine name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dosage"><i class="fas fa-prescription-bottle-alt"></i> Dosage</label>
+                            <input type="text" id="dosage" placeholder="e.g., 1 tablet, 5ml" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="time"><i class="fas fa-clock"></i> Time</label>
+                                <input type="time" id="time" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="frequency"><i class="fas fa-redo"></i> Frequency</label>
+                                <select id="frequency">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes"><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+                            <textarea id="notes" rows="3" placeholder="Any special instructions..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-save"></i> Save Reminder
+                        </button>
+                    </form>
+                </div>
+
+                <!-- History Log (Initially Hidden) -->
+                <div class="history-log" id="historyLog">
+                    <div class="form-header">
+                        <h2><i class="fas fa-history"></i> Medication History</h2>
+                        <button class="close-btn" id="closeHistoryBtn">&times;</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <!-- History will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Notification Bell -->
+        <div class="notification-bell" id="notificationBell">
+            <i class="fas fa-bell"></i>
+            <span class="notification-count" id="notificationCount">0</span>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+                <button class="clear-btn" id="clearNotifications">Clear All</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <!-- Notifications will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for notifications -->
+    <audio id="notificationSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
